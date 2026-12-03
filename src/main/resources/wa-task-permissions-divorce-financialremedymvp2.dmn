@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<definitions xmlns="https://www.omg.org/spec/DMN/20191111/MODEL/" xmlns:dmndi="https://www.omg.org/spec/DMN/20191111/DMNDI/" xmlns:dc="http://www.omg.org/spec/DMN/20180521/DC/" xmlns:camunda="http://camunda.org/schema/1.0/dmn" id="wa-permissions-consented" name="DRD" namespace="http://camunda.org/schema/1.0/dmn" exporter="Camunda Modeler" exporterVersion="5.44.0">
+<definitions xmlns="https://www.omg.org/spec/DMN/20191111/MODEL/" xmlns:dmndi="https://www.omg.org/spec/DMN/20191111/DMNDI/" xmlns:dc="http://www.omg.org/spec/DMN/20180521/DC/" xmlns:camunda="http://camunda.org/schema/1.0/dmn" id="wa-permissions-consented" name="DRD" namespace="http://camunda.org/schema/1.0/dmn" exporter="Camunda Modeler" exporterVersion="5.49.0">
   <decision id="wa-task-permissions-divorce-financialremedymvp2" name="Permissions DMN" camunda:historyTimeToLive="P90D">
     <decisionTable id="DecisionTable_permissions_consented" hitPolicy="RULE ORDER">
       <input id="Input_1" label="Task Type" camunda:inputVariable="taskType">
@@ -604,6 +604,35 @@
           <text></text>
         </outputEntry>
         <outputEntry id="LiteralExpression_0jwmq2l">
+          <text>false</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_17eo7kv">
+        <inputEntry id="UnaryTests_171vr06">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_11jc22h">
+          <text></text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_13en6a5">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_00lz3la">
+          <text>"task-supervisor"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_02xkesp">
+          <text>"Read,Manage,Cancel,Complete,Unclaim,Unassign,Claim,Own,Execute,Assign"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0zdjcbu">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0w8qj4z">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0spmijl">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0j64rlj">
           <text>false</text>
         </outputEntry>
       </rule>
