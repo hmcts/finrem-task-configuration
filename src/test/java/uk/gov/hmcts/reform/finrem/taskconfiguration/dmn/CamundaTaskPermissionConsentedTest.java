@@ -22,13 +22,19 @@ class CamundaTaskPermissionConsentedTest extends DmnDecisionTableBaseUnitTest {
     }
 
     @Test
-    void givenUnknownTaskTypeShouldReturnEmptyPermissions() {
+    void givenUnknownTaskTypeWhenEvaluatedThenReturnsOnlyTaskSupervisorPermissions() {
         VariableMap inputVariables = new VariableMapImpl();
         inputVariables.putValue("taskAttributes", Map.of("taskType", "unknownTaskType"));
 
         DmnDecisionTableResult dmnDecisionTableResult = evaluateDmnTable(inputVariables);
 
-        assertThat(dmnDecisionTableResult.getResultList()).isEmpty();
+        assertThat(dmnDecisionTableResult.getResultList()).isEqualTo(List.of(
+            Map.of(
+                "name", "task-supervisor",
+                "value", "Read,Manage,Cancel,Complete,Unclaim,Unassign,Claim,Own,Execute,Assign",
+                "autoAssignable", false
+            )
+        ));
     }
 
     @Test
@@ -36,7 +42,7 @@ class CamundaTaskPermissionConsentedTest extends DmnDecisionTableBaseUnitTest {
         DmnDecisionTableImpl logic = (DmnDecisionTableImpl) decision.getDecisionLogic();
         assertThat(logic.getRules())
             .as("Number of defined permission rules has changed.")
-            .hasSize(20);
+            .hasSize(21);
     }
 
     @Test
@@ -50,15 +56,15 @@ class CamundaTaskPermissionConsentedTest extends DmnDecisionTableBaseUnitTest {
             .map(permission -> permission.get("name").toString())
             .toList();
 
-        assertThat(rolesWithPermissions).isEqualTo(List.of("ctsc", "ctsc-team-leader"));
-        assertThat(rolesWithPermissions).doesNotContain(
-            "ctsc-admin",
-            "hearing-centre-admin",
-            "hearing-centre-team-leader",
-            "judge",
-            "tribunal-caseworker",
-            "task-supervisor"
-        );
+        assertThat(rolesWithPermissions)
+            .isEqualTo(List.of("ctsc", "ctsc-team-leader", "task-supervisor"))
+            .doesNotContain(
+                "ctsc-admin",
+                "hearing-centre-admin",
+                "hearing-centre-team-leader",
+                "judge",
+                "tribunal-caseworker"
+            );
     }
 
     @Test
@@ -85,6 +91,11 @@ class CamundaTaskPermissionConsentedTest extends DmnDecisionTableBaseUnitTest {
                 "authorisations", "SKILL:ABA2:ManageScannedDocuments",
                 "assignmentPriority", 1,
                 "autoAssignable", false
+            ),
+            Map.of(
+                "name", "task-supervisor",
+                "value", "Read,Manage,Cancel,Complete,Unclaim,Unassign,Claim,Own,Execute,Assign",
+                "autoAssignable", false
             )
         ));
     }
@@ -100,15 +111,15 @@ class CamundaTaskPermissionConsentedTest extends DmnDecisionTableBaseUnitTest {
             .map(permission -> permission.get("name").toString())
             .toList();
 
-        assertThat(rolesWithPermissions).isEqualTo(List.of("ctsc", "ctsc-team-leader"));
-        assertThat(rolesWithPermissions).doesNotContain(
-            "ctsc-admin",
-            "hearing-centre-admin",
-            "hearing-centre-team-leader",
-            "judge",
-            "tribunal-caseworker",
-            "task-supervisor"
-        );
+        assertThat(rolesWithPermissions)
+            .isEqualTo(List.of("ctsc", "ctsc-team-leader", "task-supervisor"))
+            .doesNotContain(
+                "ctsc-admin",
+                "hearing-centre-admin",
+                "hearing-centre-team-leader",
+                "judge",
+                "tribunal-caseworker"
+            );
     }
 
     @Test
@@ -134,6 +145,11 @@ class CamundaTaskPermissionConsentedTest extends DmnDecisionTableBaseUnitTest {
                 "roleCategory", "CTSC",
                 "authorisations", "SKILL:ABA2:CheckingApplications",
                 "assignmentPriority", 1,
+                "autoAssignable", false
+            ),
+            Map.of(
+                "name", "task-supervisor",
+                "value", "Read,Manage,Cancel,Complete,Unclaim,Unassign,Claim,Own,Execute,Assign",
                 "autoAssignable", false
             )
         ));
@@ -163,6 +179,11 @@ class CamundaTaskPermissionConsentedTest extends DmnDecisionTableBaseUnitTest {
                 "authorisations", "SKILL:ABA2:ProcessApprovedOrders",
                 "assignmentPriority", 1,
                 "autoAssignable", false
+            ),
+            Map.of(
+                "name", "task-supervisor",
+                "value", "Read,Manage,Cancel,Complete,Unclaim,Unassign,Claim,Own,Execute,Assign",
+                "autoAssignable", false
             )
         ));
     }
@@ -189,6 +210,11 @@ class CamundaTaskPermissionConsentedTest extends DmnDecisionTableBaseUnitTest {
                 "roleCategory", "CTSC",
                 "authorisations", "SKILL:ABA2:CheckingHWF",
                 "assignmentPriority", 1,
+                "autoAssignable", false
+            ),
+            Map.of(
+                "name", "task-supervisor",
+                "value", "Read,Manage,Cancel,Complete,Unclaim,Unassign,Claim,Own,Execute,Assign",
                 "autoAssignable", false
             )
         ));
@@ -234,6 +260,11 @@ class CamundaTaskPermissionConsentedTest extends DmnDecisionTableBaseUnitTest {
                 "authorisations", "410",
                 "assignmentPriority", 1,
                 "autoAssignable", false
+            ),
+            Map.of(
+                "name", "task-supervisor",
+                "value", "Read,Manage,Cancel,Complete,Unclaim,Unassign,Claim,Own,Execute,Assign",
+                "autoAssignable", false
             )
         ));
     }
@@ -260,6 +291,11 @@ class CamundaTaskPermissionConsentedTest extends DmnDecisionTableBaseUnitTest {
                 "roleCategory", "CTSC",
                 "authorisations", "SKILL:ABA2:CheckRefusedOrder",
                 "assignmentPriority", 1,
+                "autoAssignable", false
+            ),
+            Map.of(
+                "name", "task-supervisor",
+                "value", "Read,Manage,Cancel,Complete,Unclaim,Unassign,Claim,Own,Execute,Assign",
                 "autoAssignable", false
             )
         ));
@@ -306,6 +342,11 @@ class CamundaTaskPermissionConsentedTest extends DmnDecisionTableBaseUnitTest {
                 "authorisations", "SKILL:ABA2:CheckingApplications",
                 "assignmentPriority", 1,
                 "autoAssignable", false
+            ),
+            Map.of(
+                "name", "task-supervisor",
+                "value", "Read,Manage,Cancel,Complete,Unclaim,Unassign,Claim,Own,Execute,Assign",
+                "autoAssignable", false
             )
         ));
     }
@@ -333,6 +374,11 @@ class CamundaTaskPermissionConsentedTest extends DmnDecisionTableBaseUnitTest {
                 "authorisations", "SKILL:ABA2:CheckOrderResponse",
                 "assignmentPriority", 1,
                 "autoAssignable", false
+            ),
+            Map.of(
+                "name", "task-supervisor",
+                "value", "Read,Manage,Cancel,Complete,Unclaim,Unassign,Claim,Own,Execute,Assign",
+                "autoAssignable", false
             )
         ));
     }
@@ -349,14 +395,13 @@ class CamundaTaskPermissionConsentedTest extends DmnDecisionTableBaseUnitTest {
             .toList();
 
         assertThat(rolesWithPermissions)
-            .isEqualTo(List.of("ctsc", "ctsc-team-leader"))
+            .isEqualTo(List.of("ctsc", "ctsc-team-leader", "task-supervisor"))
             .doesNotContain(
                 "ctsc-admin",
                 "hearing-centre-admin",
                 "hearing-centre-team-leader",
                 "judge",
-                "tribunal-caseworker",
-                "task-supervisor"
+                "tribunal-caseworker"
             );
     }
 
@@ -374,6 +419,11 @@ class CamundaTaskPermissionConsentedTest extends DmnDecisionTableBaseUnitTest {
                 "roleCategory", "JUDICIAL",
                 "autoAssignable", false,
                 "assignmentPriority", 1
+            ),
+            Map.of(
+                "name", "task-supervisor",
+                "value", "Read,Manage,Cancel,Complete,Unclaim,Unassign,Claim,Own,Execute,Assign",
+                "autoAssignable", false
             )
         ));
     }
@@ -390,6 +440,11 @@ class CamundaTaskPermissionConsentedTest extends DmnDecisionTableBaseUnitTest {
                 "name", "specific-access-approver-legal-ops",
                 "value", "Read,Own,UnclaimAssign,Claim,Manage,Unclaim,UnassignClaim,CompleteOwn",
                 "roleCategory", "CTSC",
+                "autoAssignable", false
+            ),
+            Map.of(
+                "name", "task-supervisor",
+                "value", "Read,Manage,Cancel,Complete,Unclaim,Unassign,Claim,Own,Execute,Assign",
                 "autoAssignable", false
             )
         ));
@@ -408,6 +463,11 @@ class CamundaTaskPermissionConsentedTest extends DmnDecisionTableBaseUnitTest {
                 "value", "Read,Own,UnclaimAssign,Claim,Manage,Unclaim,UnassignClaim,CompleteOwn",
                 "roleCategory", "ADMIN",
                 "autoAssignable", false
+            ),
+            Map.of(
+                "name", "task-supervisor",
+                "value", "Read,Manage,Cancel,Complete,Unclaim,Unassign,Claim,Own,Execute,Assign",
+                "autoAssignable", false
             )
         ));
     }
@@ -424,6 +484,11 @@ class CamundaTaskPermissionConsentedTest extends DmnDecisionTableBaseUnitTest {
                 "name", "specific-access-approver-ctsc",
                 "value", "Read,Own,UnclaimAssign,Claim,Manage,Unclaim,UnassignClaim,CompleteOwn",
                 "roleCategory", "CTSC",
+                "autoAssignable", false
+            ),
+            Map.of(
+                "name", "task-supervisor",
+                "value", "Read,Manage,Cancel,Complete,Unclaim,Unassign,Claim,Own,Execute,Assign",
                 "autoAssignable", false
             )
         ));
