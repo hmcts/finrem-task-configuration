@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<definitions xmlns="https://www.omg.org/spec/DMN/20191111/MODEL/" xmlns:dmndi="https://www.omg.org/spec/DMN/20191111/DMNDI/" xmlns:dc="http://www.omg.org/spec/DMN/20180521/DC/" xmlns:camunda="http://camunda.org/schema/1.0/dmn" id="wa-initiation-consented" name="DRD" namespace="http://camunda.org/schema/1.0/dmn" exporter="Camunda Modeler" exporterVersion="5.48.0">
+<definitions xmlns="https://www.omg.org/spec/DMN/20191111/MODEL/" xmlns:dmndi="https://www.omg.org/spec/DMN/20191111/DMNDI/" xmlns:dc="http://www.omg.org/spec/DMN/20180521/DC/" xmlns:camunda="http://camunda.org/schema/1.0/dmn" id="wa-initiation-consented" name="DRD" namespace="http://camunda.org/schema/1.0/dmn" exporter="Camunda Modeler" exporterVersion="5.54.0">
   <decision id="wa-task-initiation-divorce-financialremedymvp2" name="Task initiation DMN" camunda:historyTimeToLive="P90D">
     <decisionTable id="DecisionTable_initiation_consented" hitPolicy="COLLECT">
       <input id="Input_1" label="Event Id" camunda:inputVariable="eventId">
@@ -26,7 +26,14 @@
       </input>
       <input id="Input_5" label="Hearing to be listed or manual refusal reason entered" camunda:inputVariable="reviewRefusedHearingOrManualReason">
         <inputExpression id="InputExpression_5" typeRef="boolean">
-          <text>if(additionalData != null and additionalData.Data != null and additionalData.Data.orderRefusalCollection != null and count(additionalData.Data.orderRefusalCollection) > 0) then ((additionalData.Data.orderRefusalCollection[-1].value.orderRefusal != null and list contains(additionalData.Data.orderRefusalCollection[-1].value.orderRefusal, "Hearing fixed for first available date")) or (additionalData.Data.orderRefusalCollection[-1].value.orderRefusalOther != null and additionalData.Data.orderRefusalCollection[-1].value.orderRefusalOther != "")) else false
+          <text>{
+  latestOrderRefusal: additionalData.Data.orderRefusalCollection[-1].value,
+  hearingFixed: "Hearing fixed for first available date",
+  hearingInV1: latestOrderRefusal.orderRefusal != null and list contains(latestOrderRefusal.orderRefusal, hearingFixed),
+  hearingInV2: latestOrderRefusal.orderRefusalV2 != null and list contains(latestOrderRefusal.orderRefusalV2, hearingFixed),
+  hasOther: latestOrderRefusal.orderRefusalOther != null and matches(latestOrderRefusal.orderRefusalOther, "[a-zA-Z0-9]"),
+  result: hearingInV1 or hearingInV2 or hasOther
+}.result
           </text>
         </inputExpression>
       </input>
