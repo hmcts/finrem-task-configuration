@@ -31,7 +31,7 @@
   hearingFixed: "Hearing fixed for first available date",
   hearingInV1: latestOrderRefusal.orderRefusal != null and list contains(latestOrderRefusal.orderRefusal, hearingFixed),
   hearingInV2: latestOrderRefusal.orderRefusalV2 != null and list contains(latestOrderRefusal.orderRefusalV2, hearingFixed),
-  hasOther: latestOrderRefusal.orderRefusalOther != null and matches(latestOrderRefusal.orderRefusalOther, "\S"),
+  hasOther: latestOrderRefusal.orderRefusalOther != null and matches(latestOrderRefusal.orderRefusalOther, "[a-zA-Z0-9]"),
   result: hearingInV1 or hearingInV2 or hasOther
 }.result
           </text>
