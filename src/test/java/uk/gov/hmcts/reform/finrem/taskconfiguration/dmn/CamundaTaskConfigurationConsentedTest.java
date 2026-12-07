@@ -456,7 +456,7 @@ class CamundaTaskConfigurationConsentedTest extends DmnDecisionTableBaseUnitTest
             "applicantLName", "Doe",
             "appRespondentLName", "Kirk",
             "caseManagementLocation", Map.of("region", "2", "baseLocation", "366796",
-                                             "locationVenueName", "Location Venue Name")
+                                             "baseLocationName", "Base Location Name")
         ));
         inputVariables.putValue("taskType", "processScannedDocuments");
 
@@ -484,7 +484,7 @@ class CamundaTaskConfigurationConsentedTest extends DmnDecisionTableBaseUnitTest
             Map.of("name", "caseName", "value", "Doe vs Kirk", "canReconfigure", false),
             Map.of("name", "region", "value", "2", "canReconfigure", false),
             Map.of("name", "location", "value", "366796", "canReconfigure", false),
-            Map.of("name", "location_name", "value", "Location Venue Name", "canReconfigure", false),
+            Map.of("name", "location_name", "value", "Base Location Name", "canReconfigure", false),
             Map.of("name", "caseManagementCategory", "value", "FR Consented",
                    "canReconfigure", false),
             Map.of("name", "roleCategory", "value", "CTSC", "canReconfigure", false),
@@ -523,7 +523,7 @@ class CamundaTaskConfigurationConsentedTest extends DmnDecisionTableBaseUnitTest
                 "applicantLName", "Stark",
                 "appRespondentLName", "Potts",
                 "caseManagementLocation", Map.of("region", "2", "baseLocation", "765324",
-                                                 "locationVenueName", "Location Venue Name")
+                                                 "baseLocationName", "Base Location Name")
             )
         );
         inputVariables.putValue("taskType", "processApprovedOrder");
@@ -546,7 +546,7 @@ class CamundaTaskConfigurationConsentedTest extends DmnDecisionTableBaseUnitTest
         assertThat(valueOf(results, "caseName")).isEqualTo("Stark vs Potts");
         assertThat(valueOf(results, "region")).isEqualTo("2");
         assertThat(valueOf(results, "location")).isEqualTo("765324");
-        assertThat(valueOf(results, "location_name")).isEqualTo("Location Venue Name");
+        assertThat(valueOf(results, "location_name")).isEqualTo("Base Location Name");
     }
 
     @Test
@@ -557,7 +557,7 @@ class CamundaTaskConfigurationConsentedTest extends DmnDecisionTableBaseUnitTest
             "applicantLName", "Wright",
             "appRespondentLName", "Edgeworth",
             "caseManagementLocation", Map.of("region", "2", "baseLocation", "765324",
-                                             "locationVenueName", "Location Venue Name")
+                                             "baseLocationName", "Base Location Name")
         ));
         inputVariables.putValue("taskType", "checkResponseReceived");
 
@@ -576,7 +576,7 @@ class CamundaTaskConfigurationConsentedTest extends DmnDecisionTableBaseUnitTest
         assertThat(valueOf(results, "caseName")).isEqualTo("Wright vs Edgeworth");
         assertThat(valueOf(results, "region")).isEqualTo("2");
         assertThat(valueOf(results, "location")).isEqualTo("765324");
-        assertThat(valueOf(results, "location_name")).isEqualTo("Location Venue Name");
+        assertThat(valueOf(results, "location_name")).isEqualTo("Base Location Name");
 
         String description = valueOf(results, "description").toString();
         assertThat(description).contains(
@@ -662,7 +662,7 @@ class CamundaTaskConfigurationConsentedTest extends DmnDecisionTableBaseUnitTest
                 "applicantLName", "Doe",
                 "appRespondentLName", "Kirk",
                 "caseManagementLocation", Map.of("region", "2", "baseLocation", "366796",
-                                                 "locationVenueName", "Location Venue Name")
+                                                 "baseLocationName", "Base Location Name")
             )
         );
         inputVariables.putValue("taskType", "reviewApplication");
@@ -690,7 +690,7 @@ class CamundaTaskConfigurationConsentedTest extends DmnDecisionTableBaseUnitTest
                 entry("caseName", "Doe vs Kirk"),
                 entry("region", "2"),
                 entry("location", "366796"),
-                entry("location_name", "Location Venue Name"),
+                entry("location_name", "Base Location Name"),
                 entry("caseManagementCategory", "FR Consented"),
                 entry("workType", "decision_making_work"),
                 entry("roleCategory", "JUDICIAL"),
@@ -795,7 +795,7 @@ class CamundaTaskConfigurationConsentedTest extends DmnDecisionTableBaseUnitTest
             "applicantLName", "Doe",
             "appRespondentLName", "Kirk",
             "caseManagementLocation", Map.of("region", "2", "baseLocation", "366796",
-                                             "locationVenueName", "Location Venue Name")
+                                             "baseLocationName", "Base Location Name")
         ));
         inputVariables.putValue("taskType", "reviewOrderResponse");
 
@@ -824,7 +824,7 @@ class CamundaTaskConfigurationConsentedTest extends DmnDecisionTableBaseUnitTest
             Map.of("name", "caseName", "value", "Doe vs Kirk", "canReconfigure", false),
             Map.of("name", "region", "value", "2", "canReconfigure", false),
             Map.of("name", "location", "value", "366796", "canReconfigure", false),
-            Map.of("name", "location_name", "value", "Location Venue Name", "canReconfigure", false),
+            Map.of("name", "location_name", "value", "Base Location Name", "canReconfigure", false),
             Map.of("name", "caseManagementCategory", "value", "FR Consented",
                    "canReconfigure", false),
             Map.of("name", "roleCategory", "value", "CTSC", "canReconfigure", false),
