@@ -30,7 +30,7 @@ class CamundaTaskConfigurationConsentedTest extends DmnDecisionTableBaseUnitTest
         DmnDecisionTableImpl logic = (DmnDecisionTableImpl) decision.getDecisionLogic();
         assertThat(logic.getRules())
             .as("Number of defined task configuration rules has changed.")
-            .hasSize(47);
+            .hasSize(48);
     }
 
     @Test
@@ -62,6 +62,7 @@ class CamundaTaskConfigurationConsentedTest extends DmnDecisionTableBaseUnitTest
                 entry("caseName", "Financial Remedy"),
                 entry("region", "2"),
                 entry("location", "195496"),
+                entry("locationName", ""),
                 entry("caseManagementCategory", "FR Consented")
             ));
     }
@@ -422,6 +423,7 @@ class CamundaTaskConfigurationConsentedTest extends DmnDecisionTableBaseUnitTest
         assertThat(valueOf(results, "caseName")).isEqualTo("Financial Remedy");
         assertThat(valueOf(results, "region")).isEqualTo("2");
         assertThat(valueOf(results, "location")).isEqualTo("195496");
+        assertThat(valueOf(results, "locationName")).isEqualTo("");
     }
 
     @Test
@@ -453,6 +455,7 @@ class CamundaTaskConfigurationConsentedTest extends DmnDecisionTableBaseUnitTest
             "caseNameHmctsInternal", "Applicant v Respondent",
             "applicantLName", "Doe",
             "appRespondentLName", "Kirk",
+            "baseLocationName", "Base Location Name",
             "caseManagementLocation", Map.of("region", "2", "baseLocation", "366796")
         ));
         inputVariables.putValue("taskType", "processScannedDocuments");
@@ -481,6 +484,7 @@ class CamundaTaskConfigurationConsentedTest extends DmnDecisionTableBaseUnitTest
             Map.of("name", "caseName", "value", "Doe vs Kirk", "canReconfigure", false),
             Map.of("name", "region", "value", "2", "canReconfigure", false),
             Map.of("name", "location", "value", "366796", "canReconfigure", false),
+            Map.of("name", "locationName", "value", "Base Location Name", "canReconfigure", false),
             Map.of("name", "caseManagementCategory", "value", "FR Consented",
                    "canReconfigure", false),
             Map.of("name", "roleCategory", "value", "CTSC", "canReconfigure", false),
@@ -518,6 +522,7 @@ class CamundaTaskConfigurationConsentedTest extends DmnDecisionTableBaseUnitTest
                 "caseNameHmctsInternal", "Tony Stark v Pepper Potts",
                 "applicantLName", "Stark",
                 "appRespondentLName", "Potts",
+                "baseLocationName", "Base Location Name",
                 "caseManagementLocation", Map.of("region", "2", "baseLocation", "765324")
             )
         );
@@ -526,7 +531,7 @@ class CamundaTaskConfigurationConsentedTest extends DmnDecisionTableBaseUnitTest
         DmnDecisionTableResult dmnDecisionTableResult = evaluateDmnTable(inputVariables);
         List<Map<String, Object>> results = dmnDecisionTableResult.getResultList();
 
-        assertThat(results).hasSize(20);
+        assertThat(results).hasSize(21);
 
         assertThat(valueOf(results, "workType")).isEqualTo("routine_work");
         assertThat(valueOf(results, "roleCategory")).isEqualTo("CTSC");
@@ -541,6 +546,7 @@ class CamundaTaskConfigurationConsentedTest extends DmnDecisionTableBaseUnitTest
         assertThat(valueOf(results, "caseName")).isEqualTo("Stark vs Potts");
         assertThat(valueOf(results, "region")).isEqualTo("2");
         assertThat(valueOf(results, "location")).isEqualTo("765324");
+        assertThat(valueOf(results, "locationName")).isEqualTo("Base Location Name");
     }
 
     @Test
@@ -550,6 +556,7 @@ class CamundaTaskConfigurationConsentedTest extends DmnDecisionTableBaseUnitTest
             "caseNameHmctsInternal", "Phoenix Wright v Miles Edgeworth",
             "applicantLName", "Wright",
             "appRespondentLName", "Edgeworth",
+            "baseLocationName", "Base Location Name",
             "caseManagementLocation", Map.of("region", "2", "baseLocation", "765324")
         ));
         inputVariables.putValue("taskType", "checkResponseReceived");
@@ -557,7 +564,7 @@ class CamundaTaskConfigurationConsentedTest extends DmnDecisionTableBaseUnitTest
         DmnDecisionTableResult dmnDecisionTableResult = evaluateDmnTable(inputVariables);
         List<Map<String, Object>> results = dmnDecisionTableResult.getResultList();
 
-        assertThat(results).hasSize(20);
+        assertThat(results).hasSize(21);
 
         assertThat(valueOf(results, "workType")).isEqualTo("routine_work");
         assertThat(valueOf(results, "roleCategory")).isEqualTo("CTSC");
@@ -569,6 +576,7 @@ class CamundaTaskConfigurationConsentedTest extends DmnDecisionTableBaseUnitTest
         assertThat(valueOf(results, "caseName")).isEqualTo("Wright vs Edgeworth");
         assertThat(valueOf(results, "region")).isEqualTo("2");
         assertThat(valueOf(results, "location")).isEqualTo("765324");
+        assertThat(valueOf(results, "locationName")).isEqualTo("Base Location Name");
 
         String description = valueOf(results, "description").toString();
         assertThat(description).contains(
@@ -608,7 +616,7 @@ class CamundaTaskConfigurationConsentedTest extends DmnDecisionTableBaseUnitTest
         DmnDecisionTableResult dmnDecisionTableResult = evaluateDmnTable(inputVariables);
         List<Map<String, Object>> results = dmnDecisionTableResult.getResultList();
 
-        assertThat(results).hasSize(20);
+        assertThat(results).hasSize(21);
 
         assertThat(valueOf(results, "workType")).isEqualTo("applications");
         assertThat(valueOf(results, "roleCategory")).isEqualTo("CTSC");
@@ -653,6 +661,7 @@ class CamundaTaskConfigurationConsentedTest extends DmnDecisionTableBaseUnitTest
                 "caseNameHmctsInternal", "Applicant v Respondent",
                 "applicantLName", "Doe",
                 "appRespondentLName", "Kirk",
+                "baseLocationName", "Base Location Name",
                 "caseManagementLocation", Map.of("region", "2", "baseLocation", "366796")
             )
         );
@@ -681,6 +690,7 @@ class CamundaTaskConfigurationConsentedTest extends DmnDecisionTableBaseUnitTest
                 entry("caseName", "Doe vs Kirk"),
                 entry("region", "2"),
                 entry("location", "366796"),
+                entry("locationName", "Base Location Name"),
                 entry("caseManagementCategory", "FR Consented"),
                 entry("workType", "decision_making_work"),
                 entry("roleCategory", "JUDICIAL"),
@@ -712,7 +722,7 @@ class CamundaTaskConfigurationConsentedTest extends DmnDecisionTableBaseUnitTest
         DmnDecisionTableResult dmnDecisionTableResult = evaluateDmnTable(inputVariables);
         List<Map<String, Object>> results = dmnDecisionTableResult.getResultList();
 
-        assertThat(results).hasSize(20);
+        assertThat(results).hasSize(21);
         assertThat(valueOf(results, "workType")).isEqualTo("hearing_work");
         assertThat(valueOf(results, "roleCategory")).isEqualTo("CTSC");
         assertThat(valueOf(results, "title")).isEqualTo("Review Refused Order");
@@ -764,6 +774,7 @@ class CamundaTaskConfigurationConsentedTest extends DmnDecisionTableBaseUnitTest
                 entry("caseName", "Financial Remedy"),
                 entry("region", "2"),
                 entry("location", "195496"),
+                entry("locationName", ""),
                 entry("caseManagementCategory", "FR Consented"),
                 entry("roleCategory", "CTSC"),
                 entry("dueDateIntervalDays", "5"),
@@ -783,6 +794,7 @@ class CamundaTaskConfigurationConsentedTest extends DmnDecisionTableBaseUnitTest
             "caseNameHmctsInternal", "Applicant v Respondent",
             "applicantLName", "Doe",
             "appRespondentLName", "Kirk",
+            "baseLocationName", "Base Location Name",
             "caseManagementLocation", Map.of("region", "2", "baseLocation", "366796")
         ));
         inputVariables.putValue("taskType", "reviewOrderResponse");
@@ -812,6 +824,7 @@ class CamundaTaskConfigurationConsentedTest extends DmnDecisionTableBaseUnitTest
             Map.of("name", "caseName", "value", "Doe vs Kirk", "canReconfigure", false),
             Map.of("name", "region", "value", "2", "canReconfigure", false),
             Map.of("name", "location", "value", "366796", "canReconfigure", false),
+            Map.of("name", "locationName", "value", "Base Location Name", "canReconfigure", false),
             Map.of("name", "caseManagementCategory", "value", "FR Consented",
                    "canReconfigure", false),
             Map.of("name", "roleCategory", "value", "CTSC", "canReconfigure", false),
@@ -855,7 +868,7 @@ class CamundaTaskConfigurationConsentedTest extends DmnDecisionTableBaseUnitTest
         DmnDecisionTableResult dmnDecisionTableResult = evaluateDmnTable(inputVariables);
         List<Map<String, Object>> results = dmnDecisionTableResult.getResultList();
 
-        assertThat(results).hasSize(19);
+        assertThat(results).hasSize(20);
         assertThat(valueOf(results, "workType")).isEqualTo("access_requests");
         assertThat(valueOf(results, "roleCategory")).isEqualTo("CTSC");
         assertThat(valueOf(results, "description")).isEqualTo(
@@ -871,7 +884,7 @@ class CamundaTaskConfigurationConsentedTest extends DmnDecisionTableBaseUnitTest
         DmnDecisionTableResult dmnDecisionTableResult = evaluateDmnTable(inputVariables);
         List<Map<String, Object>> results = dmnDecisionTableResult.getResultList();
 
-        assertThat(results).hasSize(19);
+        assertThat(results).hasSize(20);
         assertThat(valueOf(results, "workType")).isEqualTo("access_requests");
         assertThat(valueOf(results, "roleCategory")).isEqualTo("LEGAL_OPERATIONS");
         assertThat(valueOf(results, "description")).isEqualTo("");
@@ -886,7 +899,7 @@ class CamundaTaskConfigurationConsentedTest extends DmnDecisionTableBaseUnitTest
         DmnDecisionTableResult dmnDecisionTableResult = evaluateDmnTable(inputVariables);
         List<Map<String, Object>> results = dmnDecisionTableResult.getResultList();
 
-        assertThat(results).hasSize(19);
+        assertThat(results).hasSize(20);
         assertThat(valueOf(results, "workType")).isEqualTo("access_requests");
         assertThat(valueOf(results, "roleCategory")).isEqualTo("ADMIN");
         assertThat(valueOf(results, "description")).isEqualTo("");
@@ -901,7 +914,7 @@ class CamundaTaskConfigurationConsentedTest extends DmnDecisionTableBaseUnitTest
         DmnDecisionTableResult dmnDecisionTableResult = evaluateDmnTable(inputVariables);
         List<Map<String, Object>> results = dmnDecisionTableResult.getResultList();
 
-        assertThat(results).hasSize(19);
+        assertThat(results).hasSize(20);
         assertThat(valueOf(results, "workType")).isEqualTo("access_requests");
         assertThat(valueOf(results, "roleCategory")).isEqualTo("JUDICIAL");
         assertThat(valueOf(results, "description")).isEqualTo("");
