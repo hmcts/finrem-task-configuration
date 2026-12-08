@@ -271,10 +271,10 @@
           <text></text>
         </inputEntry>
         <outputEntry id="LiteralExpression_1cjpzkx">
-          <text>"location_name"</text>
+          <text>"locationName"</text>
         </outputEntry>
         <outputEntry id="LiteralExpression_1ad6kem">
-          <text>if (caseData != null and caseData.caseManagementLocation != null) then caseData.caseManagementLocation.baseLocationName else ""</text>
+          <text>if (caseData != null and caseData.baseLocationName != null) then caseData.baseLocationName else ""</text>
         </outputEntry>
         <outputEntry id="LiteralExpression_03g1b6z">
           <text>false</text>
