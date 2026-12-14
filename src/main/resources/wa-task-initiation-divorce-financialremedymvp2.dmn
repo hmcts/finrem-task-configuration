@@ -26,8 +26,16 @@
       </input>
       <input id="Input_5" label="Hearing to be listed or manual refusal reason entered" camunda:inputVariable="reviewRefusedHearingOrManualReason">
         <inputExpression id="InputExpression_5" typeRef="boolean">
-          <text>if(additionalData != null and additionalData.Data != null and additionalData.Data.orderRefusalCollection != null and count(additionalData.Data.orderRefusalCollection) &gt; 0) then ((additionalData.Data.orderRefusalCollection[-1].value.orderRefusal != null and list contains(additionalData.Data.orderRefusalCollection[-1].value.orderRefusal, "Hearing fixed for first available date")) or (additionalData.Data.orderRefusalCollection[-1].value.orderRefusalOther != null and additionalData.Data.orderRefusalCollection[-1].value.orderRefusalOther != "")) else false
-          </text>
+          <text>if (additionalData.Data.orderRefusalCollection[-1].value != null) then
+  (
+    (additionalData.Data.orderRefusalCollection[-1].value.orderRefusal != null and list contains(additionalData.Data.orderRefusalCollection[-1].value.orderRefusal, "Hearing fixed for first available date"))
+    or
+    (additionalData.Data.orderRefusalCollection[-1].value.orderRefusalV2 != null and list contains(additionalData.Data.orderRefusalCollection[-1].value.orderRefusalV2, "Hearing fixed for first available date"))
+    or
+    (additionalData.Data.orderRefusalCollection[-1].value.orderRefusalOther != null and matches(additionalData.Data.orderRefusalCollection[-1].value.orderRefusalOther, "[A-Za-z0-9]"))
+  )
+else
+  false</text>
         </inputExpression>
       </input>
       <input id="Input_6" label="Help with fees" camunda:inputVariable="helpWithFeesQuestion">
