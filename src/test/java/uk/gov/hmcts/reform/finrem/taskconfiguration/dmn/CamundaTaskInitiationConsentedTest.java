@@ -12,6 +12,7 @@ import uk.gov.hmcts.reform.finrem.taskconfiguration.DmnDecisionTable;
 import uk.gov.hmcts.reform.finrem.taskconfiguration.DmnDecisionTableBaseUnitTest;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.IntStream;
@@ -294,29 +295,29 @@ class CamundaTaskInitiationConsentedTest extends DmnDecisionTableBaseUnitTest {
     private Map<String, Object> populateOrderRefusalCollectionAdditionalData(List<OrderRefusal> orderRefusalList) {
         List<Map<String, Object>> orderRefusalCollection = new ArrayList<>(orderRefusalList.size());
         for (OrderRefusal orderRefusal : orderRefusalList) {
+
+            Map<String, Object> value = new HashMap<>();
+            value.put("orderRefusal", orderRefusal.orderRefusal);
+            value.put("orderRefusalV2", orderRefusal.orderRefusalV2);
+            value.put("orderRefusalOther", orderRefusal.orderRefusalOther);
+
             String id = Integer.toString(orderRefusalList.indexOf(orderRefusal));
-
-            Map<String, Object> value = Map.of(
-                "orderRefusal", orderRefusal.orderRefusal,
-                "orderRefusalOther", orderRefusal.orderRefusalOther
-            );
-
             orderRefusalCollection.add(Map.of("id", id, "value", value));
         }
 
         return Map.of("orderRefusalCollection", orderRefusalCollection);
     }
 
-
-    record OrderRefusal(List<String> orderRefusal, String orderRefusalOther) {}
+    record OrderRefusal(List<String> orderRefusal, List<String> orderRefusalV2, String orderRefusalOther) {}
 
     @Test
-    void givenOrderRefusalWithHearingReasonShouldCreateReviewRefusedOrderTask() {
+    void givenOrderRefusalV2WithHearingReasonShouldCreateReviewRefusedOrderTask() {
         VariableMap inputVariables = new VariableMapImpl();
         inputVariables.putValue("eventId", "FR_orderRefusal");
         inputVariables.putValue("postEventState", "orderMade");
 
         OrderRefusal orderRefusal = new OrderRefusal(
+            null,
             List.of("Hearing fixed for first available date"),
             ""
         );
@@ -342,13 +343,45 @@ class CamundaTaskInitiationConsentedTest extends DmnDecisionTableBaseUnitTest {
     }
 
     @Test
-    void givenOrderRefusalWithManualFreeTextReasonShouldCreateReviewRefusedOrderTask() {
+    void givenOrderRefusalWithHearingReasonShouldCreateReviewRefusedOrderTask() {
+        VariableMap inputVariables = new VariableMapImpl();
+        inputVariables.putValue("eventId", "FR_orderRefusal");
+        inputVariables.putValue("postEventState", "orderMade");
+
+        OrderRefusal orderRefusal = new OrderRefusal(
+            List.of("Hearing fixed for first available date"),
+            null,
+            ""
+        );
+
+        inputVariables.putValue("additionalData", Map.of(
+            "Data", populateOrderRefusalCollectionAdditionalData(List.of(orderRefusal)))
+        );
+
+        DmnDecisionTableResult dmnDecisionTableResult = evaluateDmnTable(inputVariables);
+
+        assertThat(dmnDecisionTableResult.getResultList())
+            .satisfies(result -> assertThat(result.getFirst().get("delayUntil")).isNotNull())
+            .usingRecursiveComparison()
+            .ignoringFields("delayUntil")
+            .isEqualTo(List.of(
+                Map.of(
+                    "taskId", "reviewRefusedOrder",
+                    "name", "Review Refused Order",
+                    "delayDuration", 0
+                )
+            ));
+    }
+
+    @Test
+    void givenOrderRefusalV2WithManualFreeTextReasonShouldCreateReviewRefusedOrderTask() {
         VariableMap inputVariables = new VariableMapImpl();
         inputVariables.putValue("eventId", "FR_orderRefusal");
         inputVariables.putValue("postEventState", "orderMade");
         // a non-hearing standard reason, but a manual free-text reason has been entered
 
         OrderRefusal orderRefusal = new OrderRefusal(
+            null,
             List.of("The D81 incomplete"),
             "Please clarify the pension figures"
         );
@@ -365,12 +398,13 @@ class CamundaTaskInitiationConsentedTest extends DmnDecisionTableBaseUnitTest {
     }
 
     @Test
-    void givenOrderRefusalWithOnlyOtherReasonsAndNoFreeTextShouldNotCreateTask() {
+    void givenOrderRefusalV2WithOnlyOtherReasonsAndNoFreeTextShouldNotCreateTask() {
         VariableMap inputVariables = new VariableMapImpl();
         inputVariables.putValue("eventId", "FR_orderRefusal");
         inputVariables.putValue("postEventState", "orderMade");
 
         OrderRefusal orderRefusal = new OrderRefusal(
+            null,
             List.of("The D81 incomplete"),
             ""
         );
@@ -381,6 +415,57 @@ class CamundaTaskInitiationConsentedTest extends DmnDecisionTableBaseUnitTest {
 
         DmnDecisionTableResult dmnDecisionTableResult = evaluateDmnTable(inputVariables);
         assertThat(dmnDecisionTableResult.getResultList()).isEmpty();
+    }
+
+    @Test
+    void givenOrderRefusalV2WithOnlyWhiteSpaceInOrderRefusalOtherShouldNotCreateTask() {
+        VariableMap inputVariables = new VariableMapImpl();
+        inputVariables.putValue("eventId", "FR_orderRefusal");
+        inputVariables.putValue("postEventState", "orderMade");
+
+        OrderRefusal orderRefusal = new OrderRefusal(
+            null,
+            List.of("The D81 incomplete"),
+            "         "
+        );
+
+        inputVariables.putValue("additionalData", Map.of(
+            "Data", populateOrderRefusalCollectionAdditionalData(List.of(orderRefusal)))
+        );
+
+        DmnDecisionTableResult dmnDecisionTableResult = evaluateDmnTable(inputVariables);
+        assertThat(dmnDecisionTableResult.getResultList()).isEmpty();
+    }
+
+    @Test
+    void givenOrderRefusalV2WithExtraWhiteSpaceInOrderRefusalOtherShouldCreateTask() {
+        VariableMap inputVariables = new VariableMapImpl();
+        inputVariables.putValue("eventId", "FR_orderRefusal");
+        inputVariables.putValue("postEventState", "orderMade");
+
+        OrderRefusal orderRefusal = new OrderRefusal(
+            null,
+            List.of("The D81 incomplete"),
+            "     word    "
+        );
+
+        inputVariables.putValue("additionalData", Map.of(
+            "Data", populateOrderRefusalCollectionAdditionalData(List.of(orderRefusal)))
+        );
+
+        DmnDecisionTableResult dmnDecisionTableResult = evaluateDmnTable(inputVariables);
+
+        assertThat(dmnDecisionTableResult.getResultList())
+            .satisfies(result -> assertThat(result.getFirst().get("delayUntil")).isNotNull())
+            .usingRecursiveComparison()
+            .ignoringFields("delayUntil")
+            .isEqualTo(List.of(
+                Map.of(
+                    "taskId", "reviewRefusedOrder",
+                    "name", "Review Refused Order",
+                    "delayDuration", 0
+                )
+            ));
     }
 
     @Test
@@ -394,12 +479,13 @@ class CamundaTaskInitiationConsentedTest extends DmnDecisionTableBaseUnitTest {
     }
 
     @Test
-    void givenOrderRefusalWithHearingReasonButUnexpectedPostStateShouldNotCreateTask() {
+    void givenOrderRefusalV2WithHearingReasonButUnexpectedPostStateShouldNotCreateTask() {
         VariableMap inputVariables = new VariableMapImpl();
         inputVariables.putValue("eventId", "FR_orderRefusal");
         inputVariables.putValue("postEventState", "readyForHearing");
 
         OrderRefusal orderRefusal = new OrderRefusal(
+            null,
             List.of("Hearing fixed for first available date"),
             ""
         );
@@ -413,16 +499,18 @@ class CamundaTaskInitiationConsentedTest extends DmnDecisionTableBaseUnitTest {
     }
 
     @Test
-    void givenOrderRefusalWithTaskCreatedFromPreviousRecordButNotValidForMostRecentShouldNotCreateTask() {
+    void givenOrderRefusalV2WithTaskCreatedFromPreviousRecordButNotValidForMostRecentShouldNotCreateTask() {
         VariableMap inputVariables = new VariableMapImpl();
         inputVariables.putValue("eventId", "FR_orderRefusal");
         inputVariables.putValue("postEventState", "orderMade");
 
         OrderRefusal orderRefusalValidForTask = new OrderRefusal(
+            null,
             List.of("The D81 incomplete"),
             "Please clarify the pension figures"
         );
         OrderRefusal orderRefusalNotValidForTask = new OrderRefusal(
+            null,
             List.of("The D81 incomplete"),
             ""
         );
@@ -437,16 +525,18 @@ class CamundaTaskInitiationConsentedTest extends DmnDecisionTableBaseUnitTest {
     }
 
     @Test
-    void givenOrderRefusalWithNoTaskCreatedFromPreviousRecordButValidForMostRecentShouldCreateTask() {
+    void givenOrderRefusalV2WithNoTaskCreatedFromPreviousRecordButValidForMostRecentShouldCreateTask() {
         VariableMap inputVariables = new VariableMapImpl();
         inputVariables.putValue("eventId", "FR_orderRefusal");
         inputVariables.putValue("postEventState", "orderMade");
 
         OrderRefusal orderRefusalValidForTask = new OrderRefusal(
+            null,
             List.of("The D81 incomplete"),
             "Please clarify the pension figures"
         );
         OrderRefusal orderRefusalNotValidForTask = new OrderRefusal(
+            null,
             List.of("The D81 incomplete"),
             ""
         );
