@@ -122,6 +122,18 @@ class CamundaTaskCompletionConsentedTest extends DmnDecisionTableBaseUnitTest {
     }
 
     @Test
+    void givenSendOrder_whenEvaluated_thenCompletesReviewRefusedOrderTask() {
+        VariableMap inputVariables = new VariableMapImpl();
+        inputVariables.putValue("eventId", "FR_sendOrder");
+
+        DmnDecisionTableResult dmnDecisionTableResult = evaluateDmnTable(inputVariables);
+        assertThat(dmnDecisionTableResult.getResultList()).isEqualTo(List.of(
+            Map.of("taskType", "reviewRefusedOrder", "completionMode", "Auto"),
+            Map.of("completionMode", "Auto")
+        ));
+    }
+
+    @Test
     void givenIssueApplicationEvent_whenEvaluated_thenCompletesCheckApplication() {
         VariableMap inputVariables = new VariableMapImpl();
         inputVariables.putValue("eventId", "FR_issueApplication");
